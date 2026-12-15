@@ -1,6 +1,6 @@
 {
   "libraryTitle": "Vivaldi - Gloria",
-  "defaultGroup": "soprano",
+  "defaultGroup": "bass",
   "segments": {
     "soprano": [
       {
@@ -72,6 +72,228 @@
         "source": "youtube",
         "ltr": true,
         "videoId": "wEdPW2WI_Ic",
+        "start": 0,
+        "end": -1
+      }
+    ],
+    "alto": [
+      {
+        "title": "I. Gloria",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "G4VJCuz4MRw",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "II. Et in terra pax",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "YJtFgjK564o",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IV. Gratias agimus tibi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "wRtSZGamJxY",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "V. Propter magnam gloriam",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "HsIqYvu2UeE",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VII. Domine Fili Unigenite",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "8WpsngYCJ8Q",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VIII. DomineDeus, Agnus Dei",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "4bGut7cXztI",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IX. Qui tollis peccata mundi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "aHzE2EEPs7A",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XI. Quoniam tu solus Sanctus",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "b6E6CK5ieak",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XII. Cum Sancto Spiritu",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "UqV_HE7RYAY",
+        "start": 0,
+        "end": -1
+      }
+    ],
+    "tenor": [
+      {
+        "title": "I. Gloria",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "tGFJ0PPlKuQ",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "II. Et in terra pax",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "BLQV-5KRwEU",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IV. Gratias agimus tibi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "IQ4Dpt7Qkpg",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "V. Propter magnam gloriam",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "HsIqYvu2UeE",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VII. Domine Fili Unigenite",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "ZQ-5Gvrk6qo",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VIII. DomineDeus, Agnus Dei",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "9-CNpN1m7P4",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IX. Qui tollis peccata mundi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "nc4JidYVyWY",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XI. Quoniam tu solus Sanctus",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "6gGPdF6DxhU",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XII. Cum Sancto Spiritu",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "UqV_HE7RYAY",
+        "start": 0,
+        "end": -1
+      }
+    ],
+    "bass": [
+      {
+        "title": "I. Gloria",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "Ifl2YOXGduo",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "II. Et in terra pax",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "0KZ7nmO1Ooc",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IV. Gratias agimus tibi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "rs0tE0tIeVs",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "V. Propter magnam gloriam",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "1TgwfSKzHnE",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VII. Domine Fili Unigenite",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "tr4RNal7QFE",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "VIII. DomineDeus, Agnus Dei",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "iUPA6WZ3ZEY",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "IX. Qui tollis peccata mundi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "OkQA99SJ5oA",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XI. Quoniam tu solus Sanctus",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "sZJVq7H_At4",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "XII. Cum Sancto Spiritu",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "t-jHZNmKJyY",
         "start": 0,
         "end": -1
       }
