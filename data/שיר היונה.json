@@ -1,6 +1,6 @@
 {
   "libraryTitle": "שיר היונה",
-  "defaultGroup": "soprano",
+  "defaultGroup": "bass",
   "segments": {
     "soprano": [
       {
@@ -41,22 +41,72 @@
     ],
     "alto": [
       {
-        "title": "הקלטת יאיר",
+        "title": "1. הקלטה קולית מלאה",
         "source": "url",
         "ltr": true,
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה - אלט.m4a",
         "end": -1
+      },
+      {
+        "title": "2. - תיבה 13",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - אלט.m4a",
+        "start": 22,
+        "end": -1
+      },
+      {
+        "title": "3. - תיבה 106",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - אלט.m4a",
+        "start": 214,
+        "end": -1
       }
     ],
     "bass": [
       {
-        "title": "הקלטת יאיר",
+        "title": "1. הקלטה קולית מלאה",
         "source": "url",
         "ltr": true,
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה גברים.m4a",
         "end": -1
+      },
+      {
+        "title": "2. - תיבה 10",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
+        "end": 15
+      },
+      {
+        "title": "3. - תיבה 42",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
+        "end": 82
+      },
+      {
+        "title": "4. - תיבה 74",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
+        "end": 148
+      },
+      {
+        "title": "5. - תיבה 103",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
+        "end": 208
       }
     ]
   },
