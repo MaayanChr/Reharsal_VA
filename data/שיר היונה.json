@@ -1,14 +1,41 @@
 {
   "libraryTitle": "שיר היונה",
-  "defaultGroup": "bass",
+  "defaultGroup": "soprano",
   "segments": {
     "soprano": [
       {
-        "title": "הקלטת יאיר",
+        "title": "1. הקלטה קולית מלאה",
         "source": "url",
         "ltr": true,
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "end": -1
+      },
+      {
+        "title": "2. - תיבה 30",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "start": 58,
+        "end": -1
+      },
+      {
+        "title": "3. - תיבה 82",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "start": 165,
+        "end": -1
+      },
+      {
+        "title": "4. - תיבה 102",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "start": 207,
         "end": -1
       }
     ],
@@ -28,7 +55,7 @@
         "source": "url",
         "ltr": true,
         "type": "audio",
-        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
         "end": -1
       }
     ]
