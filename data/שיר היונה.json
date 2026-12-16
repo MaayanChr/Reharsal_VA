@@ -1,0 +1,110 @@
+{
+  "libraryTitle": "שיר היונה",
+  "defaultGroup": "bass",
+  "segments": {
+    "soprano": [
+      {
+        "title": "הקלטת יאיר",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "end": -1
+      }
+    ],
+    "alto": [
+      {
+        "title": "הקלטת יאיר",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - אלט.m4a",
+        "end": -1
+      }
+    ],
+    "bass": [
+      {
+        "title": "הקלטת יאיר",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה סופרן.m4a",
+        "end": -1
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "soprano",
+      "label": "סופרן"
+    },
+    {
+      "id": "sonprano1",
+      "label": "סופרן 1"
+    },
+    {
+      "id": "soprano2",
+      "label": "סופרן 2"
+    },
+    {
+      "id": "alto",
+      "label": "אלט"
+    },
+    {
+      "id": "alto1",
+      "label": "אלט 1"
+    },
+    {
+      "id": "alto2",
+      "label": "אלט 2"
+    },
+    {
+      "id": "tenor",
+      "label": "טנור"
+    },
+    {
+      "id": "Tenor1",
+      "label": "טנור 1"
+    },
+    {
+      "id": "tenor2",
+      "label": "טנור 2"
+    },
+    {
+      "id": "bass",
+      "label": "בס"
+    },
+    {
+      "id": "Base1",
+      "label": "בס 1"
+    },
+    {
+      "id": "bass2",
+      "label": "בס 2"
+    },
+    {
+      "id": "solos",
+      "label": "סולנים"
+    },
+    {
+      "id": "SopSoli",
+      "label": "סופרן סולו"
+    },
+    {
+      "id": "AltSoli",
+      "label": "אלט סולו"
+    },
+    {
+      "id": "TenSoli",
+      "label": "טנור סולו"
+    },
+    {
+      "id": "BassSoli",
+      "label": "בס סולו"
+    },
+    {
+      "id": "all",
+      "label": "כולם"
+    }
+  ]
+}
