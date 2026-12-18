@@ -1,6 +1,6 @@
 {
   "libraryTitle": "שיר היונה",
-  "defaultGroup": "soprano",
+  "defaultGroup": "all",
   "segments": {
     "soprano": [
       {
@@ -37,6 +37,14 @@
         "url": "media/שיר היונה/שיר היונה סופרן.m4a",
         "start": 207,
         "end": -1
+      },
+      {
+        "title": "5. גירסה מנוגנת",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - סופרן נגינה.m4a",
+        "end": -1
       }
     ],
     "alto": [
@@ -64,6 +72,14 @@
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה - אלט.m4a",
         "start": 214,
+        "end": -1
+      },
+      {
+        "title": "5. גירסה מנוגנת",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - אלט נגינה.m4a",
         "end": -1
       }
     ],
@@ -110,6 +126,24 @@
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה גברים.m4a",
         "start": 208,
+        "end": -1
+      },
+      {
+        "title": "6. גירסה מנוגנת",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה - גברים נגינה.m4a",
+        "end": -1
+      }
+    ],
+    "all": [
+      {
+        "title": "1. הקלטה קולית מלאה",
+        "source": "url",
+        "ltr": true,
+        "type": "audio",
+        "url": "media/שיר היונה/שיר היונה גברים.m4a",
         "end": -1
       }
     ]
