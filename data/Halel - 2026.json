@@ -1,6 +1,6 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "Base1",
+  "defaultGroup": "tenor2",
   "segments": {
     "sonprano1": [
       {
@@ -170,14 +170,6 @@
         "end": -1
       },
       {
-        "title": "Offenbach -  Barcarolloe (Vocal) T2",
-        "source": "youtube",
-        "ltr": true,
-        "videoId": "ALQ_0Xn15-0",
-        "start": 0,
-        "end": -1
-      },
-      {
         "title": "Bizet - Habanera",
         "source": "youtube",
         "ltr": true,
@@ -192,6 +184,14 @@
         "source": "youtube",
         "ltr": true,
         "videoId": "ybBJoPJrm_0",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "Offenbach -  Barcarolloe (Vocal) T2",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "ALQ_0Xn15-0",
         "start": 0,
         "end": -1
       }
