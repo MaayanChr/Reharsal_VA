@@ -1,6 +1,6 @@
 {
   "libraryTitle": "Vivaldi - Gloria",
-  "defaultGroup": "bass",
+  "defaultGroup": "all",
   "segments": {
     "soprano": [
       {
@@ -295,6 +295,104 @@
         "ltr": true,
         "videoId": "t-jHZNmKJyY",
         "start": 0,
+        "end": -1
+      }
+    ],
+    "all": [
+      {
+        "title": "1 - Gloria in excelsis Deo",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 0,
+        "end": -1
+      },
+      {
+        "title": "2 - Et in terra pax",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 164,
+        "end": -1
+      },
+      {
+        "title": "3 - Laudamus te",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 483,
+        "end": -1
+      },
+      {
+        "title": "4 - Gratias agimus tibi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 626,
+        "end": -1
+      },
+      {
+        "title": "5 - Propter magnam gloriam",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 654,
+        "end": -1
+      },
+      {
+        "title": "6 - Domine Deus",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 654,
+        "end": -1
+      },
+      {
+        "title": "7 -Domine Fili unigenite",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 963,
+        "end": -1
+      },
+      {
+        "title": "8 - Domine Deus, Agnus Dei",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 1108,
+        "end": -1
+      },
+      {
+        "title": "9 - Qui tollis peccata mundi",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 1366,
+        "end": -1
+      },
+      {
+        "title": "10 - Qui sedes ad dexteram Patris",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 1437,
+        "end": -1
+      },
+      {
+        "title": "11 - Quoniam tu solus sanctus",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 1583,
+        "end": -1
+      },
+      {
+        "title": "12 - Cum Sancto Spiritu",
+        "source": "youtube",
+        "ltr": true,
+        "videoId": "dsCCHWLtBxI",
+        "start": 1632,
         "end": -1
       }
     ]
