@@ -358,17 +358,39 @@ function renderSegmentButtons() {
   });
 }
 
-function applySegmentNumberColor(button, segment) {
-  const title = String(segment.title || '');
-  const match = title.match(/^\s*(\d+)/);
-
-  if (!match) {
-    return;
+function getSegmentNumber(title) {
+  const decimal = title.match(/^\s*(\d+)/);
+  if (decimal) {
+    const number = Number(decimal[1]);
+    return Number.isFinite(number) && number > 0 ? number : null;
   }
 
-  const number = Number(match[1]);
+  // Roman numbering must be a complete prefix, not the start of a word.
+  // NFKC also supports Unicode Roman numerals such as Ⅰ, Ⅳ and Ⅻ.
+  const roman = title.normalize('NFKC').match(
+    /^\s*([IVXLCDM]+)(?=$|[\s.,:;)–—-])/i
+  );
+  if (!roman) return null;
 
-  if (!Number.isFinite(number)) {
+  const token = roman[1].toUpperCase();
+  if (!/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(token)) {
+    return null;
+  }
+
+  const values = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  let number = 0;
+  for (let i = 0; i < token.length; i++) {
+    const value = values[token[i]];
+    number += value < (values[token[i + 1]] || 0) ? -value : value;
+  }
+  return number;
+}
+
+function applySegmentNumberColor(button, segment) {
+  const title = String(segment.title || '');
+  const number = getSegmentNumber(title);
+
+  if (number === null) {
     return;
   }
 
