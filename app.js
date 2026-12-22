@@ -3,7 +3,7 @@ let activeYoutubeVideoId = null; // Retain the same embedded player across segme
 let libraryData = null;
 let currentGroup = null;
 let youtubeReady = false;
-let currentMode = null; // youtube / html / null
+let currentMode = null; // youtube / html / mixer / null
 const SKIP_VALUES = [-30, -15, -10, -5, -1, 1, 5, 10, 15, 30];
 let skipButtonsTimer = null;
 let currentSegment = null;
@@ -449,6 +449,11 @@ function loadSegment(segment, autoplay) {
 
   const source = segment.source || 'youtube';
 
+  if (source === 'mixer') {
+    loadMixerSegment(segment);
+    return;
+  }
+
   if (source === 'youtube') {
     loadYouTubeSegment(segment, autoplay);
     return;
@@ -478,6 +483,44 @@ function loadSegment(segment, autoplay) {
 
   currentTitle.innerHTML =
     `<span class="error">סוג מקור לא נתמך: ${source}</span>`;
+}
+
+// Mixer pages provide their own transport and individual voice controls.
+function loadMixerSegment(segment) {
+  let url;
+  try {
+    url = new URL(segment.url || '', window.location.href);
+    if (!segment.url || !['http:', 'https:'].includes(url.protocol)) throw new Error('Invalid mixer URL');
+  } catch (_) {
+    clearPlayer();
+    document.getElementById('currentTitle').textContent = 'כתובת מיקסר לא תקינה';
+    return;
+  }
+
+  stopCurrentVideo();
+  const wrapper = document.getElementById('videoWrapper');
+  wrapper.classList.remove('audio-wrapper');
+  wrapper.classList.add('mixer-wrapper');
+  wrapper.replaceChildren();
+  player = null;
+  activeYoutubeVideoId = null;
+
+  const frame = document.createElement('iframe');
+  frame.id = 'mixerFrame';
+  frame.title = segment.title || 'מיקסר קולות';
+  frame.src = url.href;
+  wrapper.appendChild(frame);
+  currentMode = 'mixer';
+  document.body.classList.add('mixer-active');
+  showMobilePlayer();
+}
+
+function removeMixerView() {
+  const frame = document.getElementById('mixerFrame');
+  if (frame) frame.remove(); // destroys its browsing context and stops playback
+  const wrapper = document.getElementById('videoWrapper');
+  if (wrapper) wrapper.classList.remove('mixer-wrapper');
+  document.body.classList.remove('mixer-active');
 }
 
 function getSegmentMediaType(segment) {
@@ -631,6 +674,7 @@ function ensureYouTubeContainer() {
   const wrapper = document.getElementById('videoWrapper');
 
   if (currentMode !== 'youtube') {
+    if (currentMode === 'mixer') removeMixerView();
     wrapper.classList.remove('audio-wrapper');
     wrapper.innerHTML = '<div id="player"></div>';
     player = null;
@@ -651,6 +695,8 @@ function clearPlayer() {
 }
 
 function stopCurrentVideo() {
+  if (currentMode === 'mixer') removeMixerView();
+
   if (currentMode === 'youtube' && player && typeof player.stopVideo === 'function') {
     player.stopVideo();
   }
@@ -675,6 +721,13 @@ function isMobileView() {
 function showMobileMenu() {
   if (!isMobileView()) {
     return;
+  }
+
+  if (currentMode === 'mixer') {
+    clearPlayer();
+    currentSegment = null;
+    renderSegmentButtons();
+    document.getElementById('currentTitle').textContent = 'בחר קטע מהרשימה';
   }
 
   document.body.classList.remove('mobile-player-mode');

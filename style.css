@@ -1312,3 +1312,62 @@ html.embed-mode .work-selector-control { display: none !important; }
     margin-inline: auto;
   }
 }
+
+
+
+/* Choir mixer: its own player occupies the media area. */
+body.mixer-active .playback-speed-control,
+body.mixer-active #jumpToTimeContainer,
+body.mixer-active #skipButtons,
+body.mixer-active .playback-options {
+  display: none !important;
+}
+body.mixer-active .player-toolbar {
+  display: block !important;
+}
+.video-wrapper.mixer-wrapper {
+  background: transparent;
+  aspect-ratio: auto;
+  height: clamp(320px, 70dvh, 560px);
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.video-wrapper.mixer-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  body.mixer-active .container,
+  body.mixer-active.mobile-player-mode .container {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+  }
+  body.mixer-active .video-panel,
+  body.mixer-active.mobile-player-mode .video-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body.mixer-active .buttons-panel,
+  body.mixer-active.mobile-player-mode .buttons-panel {
+    flex: 0 0 auto !important;
+    min-height: 180px;
+    height: auto !important;
+    max-height: 55dvh !important;
+  }
+  body.mixer-active .video-wrapper.mixer-wrapper {
+    height: 620px;
+  }
+}
+@media (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
+  body.mixer-active .video-wrapper.mixer-wrapper {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+}
