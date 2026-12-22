@@ -4,6 +4,9 @@ let libraryData = null;
 let currentGroup = null;
 let youtubeReady = false;
 let currentMode = null; // youtube / html / mixer / null
+let mixerResizeObserver = null;
+let mixerResizeHandler = null;
+const MIXER_SCALE = 0.8;
 const SKIP_VALUES = [-30, -15, -10, -5, -1, 1, 5, 10, 15, 30];
 let skipButtonsTimer = null;
 let currentSegment = null;
@@ -508,18 +511,59 @@ function loadMixerSegment(segment) {
   const frame = document.createElement('iframe');
   frame.id = 'mixerFrame';
   frame.title = segment.title || 'מיקסר קולות';
+  frame.addEventListener('load', () => {
+    if (document.getElementById('mixerFrame') !== frame) return;
+    fitMixerFrame(frame, wrapper);
+    // Same-origin mixer pages can resize the frame to their actual content.
+    try {
+      const content = frame.contentDocument?.querySelector('main');
+      if (content && typeof ResizeObserver === 'function') {
+        if (mixerResizeObserver) mixerResizeObserver.disconnect();
+        mixerResizeObserver = new ResizeObserver(() => fitMixerFrame(frame, wrapper));
+        mixerResizeObserver.observe(content);
+      }
+    } catch (_) { /* External mixer: use the CSS fallback height. */ }
+  });
   frame.src = url.href;
   wrapper.appendChild(frame);
+  mixerResizeHandler = () => fitMixerFrame(frame, wrapper);
+  window.addEventListener('resize', mixerResizeHandler);
   currentMode = 'mixer';
   document.body.classList.add('mixer-active');
   showMobilePlayer();
 }
 
+function fitMixerFrame(frame, wrapper) {
+  if (document.getElementById('mixerFrame') !== frame) return;
+  try {
+    const doc = frame.contentDocument;
+    const content = doc?.querySelector('main');
+    if (!content) return;
+    const win = frame.contentWindow;
+    const bottomPadding = parseFloat(win.getComputedStyle(doc.body).paddingBottom) || 0;
+    const height = content.getBoundingClientRect().bottom + win.scrollY + bottomPadding;
+    if (Number.isFinite(height) && height > 0) {
+      wrapper.style.setProperty('--mixer-height', Math.ceil(height * MIXER_SCALE) + 2 + 'px');
+    }
+  } catch (_) { /* Cross-origin: CSS height remains in effect. */ }
+}
+
 function removeMixerView() {
+  if (mixerResizeObserver) {
+    mixerResizeObserver.disconnect();
+    mixerResizeObserver = null;
+  }
+  if (mixerResizeHandler) {
+    window.removeEventListener('resize', mixerResizeHandler);
+    mixerResizeHandler = null;
+  }
   const frame = document.getElementById('mixerFrame');
   if (frame) frame.remove(); // destroys its browsing context and stops playback
   const wrapper = document.getElementById('videoWrapper');
-  if (wrapper) wrapper.classList.remove('mixer-wrapper');
+  if (wrapper) {
+    wrapper.classList.remove('mixer-wrapper');
+    wrapper.style.removeProperty('--mixer-height');
+  }
   document.body.classList.remove('mixer-active');
 }
 
@@ -1344,3 +1388,4 @@ document.addEventListener('DOMContentLoaded', () => {
 setupEmbedMode();
 setupOpenFullButton();
 setupWorkSelector();
+
