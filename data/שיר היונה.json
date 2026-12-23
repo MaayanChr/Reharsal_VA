@@ -1,6 +1,6 @@
 {
   "libraryTitle": "שיר היונה",
-  "defaultGroup": "soprano",
+  "defaultGroup": "all",
   "segments": {
     "soprano": [
       {
@@ -139,18 +139,12 @@
     ],
     "all": [
       {
-        "title": "1. הקלטה קולית מלאה",
+        "title": "1. הקלטה קולית מלאה - בדיקה",
         "source": "url",
         "ltr": true,
         "type": "audio",
         "url": "media/שיר היונה/שיר היונה כולםmpeg.m4a",
         "end": -1
-      },
-      {
-        "title": "2. מיקסר קולות",
-        "source": "mixer",
-        "ltr": true,
-        "url": "https://maayanchr.github.io/ChoirMixer/"
       }
     ]
   },
