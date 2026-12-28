@@ -1,6 +1,6 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "all",
+  "defaultGroup": "Base1",
   "segments": {
     "sonprano1": [
       {
@@ -72,6 +72,13 @@
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo S.mp4",
         "start": 34,
+        "end": -1
+      },
+      {
+        "title": "D’immenso giubilo - הגיה",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/Donizetti_Soprano_Rhythmic_Diction_Hyphens.mp4",
         "end": -1
       }
     ],
@@ -156,6 +163,13 @@
         "url": "media/חג הלל 2026/dimmenso-giubilo A.mp4",
         "start": 34,
         "end": -1
+      },
+      {
+        "title": "D’immenso giubilo - הגיה",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/Donizetti_Alto_Rhythmic_Diction_Hyphens.mp4",
+        "end": -1
       }
     ],
     "Tenor1": [
@@ -221,6 +235,13 @@
         "url": "media/חג הלל 2026/dimmenso-giubilo T1.mp4",
         "start": 34,
         "end": -1
+      },
+      {
+        "title": "D’immenso giubilo - הגיה",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/Donizetti_Tenor1_Rhythmic_Diction_Hyphens.mp4",
+        "end": -1
       }
     ],
     "tenor2": [
@@ -253,6 +274,13 @@
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo T2.mp4",
         "start": 34,
+        "end": -1
+      },
+      {
+        "title": "D’immenso giubilo - הגיה",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/Donizetti_Tenor2_Rhythmic_Diction_Hyphens.mp4",
         "end": -1
       }
     ],
@@ -375,6 +403,13 @@
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
         "start": 34,
+        "end": -1
+      },
+      {
+        "title": "D’immenso giubilo - הגיה",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/Donizetti_Bass_Rhythmic_Diction_Hyphens.mp4",
         "end": -1
       }
     ]
