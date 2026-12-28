@@ -2,6 +2,8 @@ let player = null;
 let activeYoutubeVideoId = null; // Retain the same embedded player across segments of one video.
 let libraryData = null;
 let currentGroup = null;
+// Expansion is UI state only: independent per voice, reset when loading a work.
+const expandedButtonGroups = new Map();
 let youtubeReady = false;
 let currentMode = null; // youtube / html / mixer / null
 let mixerResizeObserver = null;
@@ -100,6 +102,7 @@ async function loadLibraryData(name = getInitialWorkName()) {
     currentSegment = null;
     segmentEndHandled = false;
     libraryData = loaded;
+    expandedButtonGroups.clear();
     activeWorkName = name;
     currentGroup = null;
     document.getElementById('libraryTitle').textContent = loaded.libraryTitle || 'ספריית וידאו';
@@ -316,9 +319,58 @@ function hasGroupContent(groupId) {
   return segments.length > 0;
 }
 
+// A parent is display-only. The flat playable objects are never replaced.
+function buttonGroupLabel(groupId) {
+  const labels = libraryData?.buttonGroups?.[currentGroup];
+  if (!labels || typeof groupId !== 'string' ||
+      !Object.prototype.hasOwnProperty.call(labels, groupId)) return null;
+  const title = labels[groupId];
+  return typeof title === 'string' && title.trim() ? title : null;
+}
+
+function getButtonBlocks() {
+  const segments = libraryData?.segments?.[currentGroup] || [];
+  const blocks = [];
+  const parents = new Map();
+  for (const segment of segments) {
+    const id = segment.buttonGroup;
+    const title = buttonGroupLabel(id);
+    if (!title) {
+      blocks.push({id: null, items: [segment]});
+      continue;
+    }
+    if (!parents.has(id)) {
+      const block = {id, title, items: []};
+      parents.set(id, block);
+      blocks.push(block);
+    }
+    parents.get(id).items.push(segment);
+  }
+  return blocks;
+}
+
+function currentExpandedGroups() {
+  if (!expandedButtonGroups.has(currentGroup)) {
+    expandedButtonGroups.set(currentGroup, new Set());
+  }
+  return expandedButtonGroups.get(currentGroup);
+}
+
+function makeSegmentButton(segment) {
+  const btn = document.createElement('button');
+  btn.className = 'segment-button';
+  btn.textContent = segment.title;
+  applySegmentNumberColor(btn, segment);
+  if (currentSegment === segment) btn.classList.add('active');
+  applyTextDirection(btn, segment);
+  btn.onclick = () => loadSegment(segment, true);
+  return btn;
+}
+
 function renderSegmentButtons() {
   const title = document.getElementById('segmentsTitle');
   const container = document.getElementById('segmentButtons');
+  const oldScroll = container.scrollTop;
   container.innerHTML = '';
   container.classList.remove('segment-buttons-ltr');
 
@@ -326,39 +378,62 @@ function renderSegmentButtons() {
     title.textContent = 'בחר קול';
     return;
   }
-
   title.textContent = 'קטעים';
-
-  const segments = libraryData.segments[currentGroup] || [];
-
-  if (segments.length === 0) {
+  const blocks = getButtonBlocks();
+  if (blocks.length === 0) {
     title.textContent = 'אין קטעים בקבוצה זו';
     return;
   }
-
-  if (segments[0] && segments[0].ltr !== false) {
+  if (blocks[0].items[0].ltr !== false) {
     container.classList.add('segment-buttons-ltr');
   }
 
-  segments.forEach(segment => {
-    const btn = document.createElement('button');
-    btn.className = 'segment-button';
-    btn.textContent = segment.title;
-
-    applySegmentNumberColor(btn, segment);
-
-    if (currentSegment === segment) {
-      btn.classList.add('active');
+  const expanded = currentExpandedGroups();
+  for (const block of blocks) {
+    if (block.id === null) {
+      container.appendChild(makeSegmentButton(block.items[0]));
+      continue;
     }
+    const wrapper = document.createElement('div');
+    wrapper.className = 'segment-folder';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'segment-button segment-folder-button';
+    if (block.items.includes(currentSegment)) btn.classList.add('folder-current');
 
-    applyTextDirection(btn, segment);
+    const label = document.createElement('span');
+    label.className = 'segment-folder-title';
+    label.dir = 'auto';
+    label.textContent = block.title;
+    const arrow = document.createElement('span');
+    arrow.className = 'segment-folder-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    btn.append(label, arrow);
 
-    btn.onclick = function () {
-      loadSegment(segment, true);
+    const children = document.createElement('div');
+    children.className = 'segment-folder-children';
+    children.id = 'segment-folder-children-' + container.childElementCount;
+    btn.setAttribute('aria-controls', children.id);
+    for (const segment of block.items) {
+      children.appendChild(makeSegmentButton(segment));
+    }
+    // Don't rebuild the list when toggling: keep focus, scroll and playback.
+    function updateExpansion() {
+      const open = expanded.has(block.id);
+      btn.setAttribute('aria-expanded', String(open));
+      children.hidden = !open;
+      arrow.textContent = open ? '▾' : '▸';
+    }
+    btn.onclick = () => {
+      if (expanded.has(block.id)) expanded.delete(block.id);
+      else expanded.add(block.id);
+      updateExpansion();
     };
-
-    container.appendChild(btn);
-  });
+    updateExpansion();
+    wrapper.append(btn, children);
+    container.appendChild(wrapper);
+  }
+  container.scrollTop = oldScroll;
 }
 
 function getSegmentNumber(title) {
@@ -434,6 +509,9 @@ function applyTextDirection(element, segment) {
 function loadSegment(segment, autoplay) {
   const isDifferentSegment = currentSegment !== segment;
   currentSegment = segment;
+  if (buttonGroupLabel(segment.buttonGroup)) {
+    currentExpandedGroups().add(segment.buttonGroup);
+  }
   segmentEndHandled = false;
 
   if (isPlaybackSpeedResetEnabled()) {
@@ -985,11 +1063,9 @@ function isRepeatSegmentEnabled() {
 }
 
 function getCurrentGroupSegments() {
-  if (!libraryData || !currentGroup) {
-    return [];
-  }
-
-  return libraryData.segments[currentGroup] || [];
+  if (!libraryData || !currentGroup) return [];
+  // Play All follows the displayed hierarchy, regardless of collapsed parents.
+  return getButtonBlocks().flatMap(block => block.items);
 }
 
 function getCurrentSegmentIndex() {

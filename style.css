@@ -1380,3 +1380,61 @@ body.mixer-active .player-toolbar {
   }
 }
 
+
+
+/* Optional expandable parents: independent buttons retain their old layout. */
+.segment-folder {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+.segment-folder .segment-folder-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e3ebf6;
+  border-color: #a7b9d1;
+  font-weight: 600;
+}
+.segment-folder .segment-folder-button:hover {
+  background: #d7e5f6;
+}
+.segment-folder .segment-folder-button.folder-current {
+  border-color: #2563eb;
+  box-shadow: inset 0 0 0 1px #2563eb;
+}
+.segment-folder-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+  text-align: start;
+}
+.segment-folder-arrow {
+  flex-shrink: 0;
+  font-size: 1.15em;
+}
+.segment-folder-children {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid #c3d1e3;
+  margin-top: 5px;
+  min-width: 0;
+}
+.segment-folder-children[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px), (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
+  .segment-folder {
+    margin-bottom: 0;
+  }
+  .segment-folder-children {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding-inline-start: 8px;
+  }
+  .segment-folder-children .segment-button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
