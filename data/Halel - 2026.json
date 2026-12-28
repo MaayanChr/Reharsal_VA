@@ -395,7 +395,8 @@
         "source": "url",
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
-        "end": -1
+        "end": -1,
+        "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       },
       {
         "title": "Donizetti -  D’immenso giubilo - Coro",
@@ -403,14 +404,16 @@
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
         "start": 34,
-        "end": -1
+        "end": -1,
+        "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       },
       {
         "title": "D’immenso giubilo - הגיה",
         "source": "url",
         "ltr": true,
         "url": "media/חג הלל 2026/Donizetti_Bass_Rhythmic_Diction_Hyphens.mp4",
-        "end": -1
+        "end": -1,
+        "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       }
     ]
   },
@@ -484,8 +487,17 @@
       "label": "בס סולו"
     },
     {
+      "id": "donizetti_-_dimmenso_giubilo",
+      "label": "Donizetti -  D’immenso giubilo"
+    },
+    {
       "id": "all",
       "label": "כולם"
     }
-  ]
+  ],
+  "buttonGroups": {
+    "Base1": {
+      "541c42a8ed034cb7802b682b7a8db62e": "Donizetti - Dimmenso giubilo"
+    }
+  }
 }
