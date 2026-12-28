@@ -1,10 +1,10 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "tenor2",
+  "defaultGroup": "all",
   "segments": {
     "sonprano1": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "q8FB3h4Ubms",
@@ -58,11 +58,18 @@
         "videoId": "F5MohcGKais",
         "start": 0,
         "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo S.mp4",
+        "end": -1
       }
     ],
     "soprano2": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "-_gkt5-Mupk",
@@ -72,7 +79,7 @@
     ],
     "alto1": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "4PuR1c9lWeo",
@@ -126,11 +133,18 @@
         "videoId": "gj3WrCzg-Uc",
         "start": 0,
         "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo S.mp4",
+        "end": -1
       }
     ],
     "Tenor1": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "mnGQRtMo3AA",
@@ -176,11 +190,18 @@
         "videoId": "Ut_fRwMv7YI",
         "start": 0,
         "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo T1.mp4",
+        "end": -1
       }
     ],
     "tenor2": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "ybBJoPJrm_0",
@@ -194,12 +215,19 @@
         "videoId": "ALQ_0Xn15-0",
         "start": 0,
         "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
+        "end": -1
       }
     ],
     "bass": [],
     "all": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "akvFU_Ym8sI",
@@ -213,11 +241,26 @@
         "videoId": "l2OK5WHlizE",
         "start": 0,
         "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
+        "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo - Coro",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo-Tuti.mp4",
+        "start": 36,
+        "end": -1
       }
     ],
     "Base1": [
       {
-        "title": "Va Pensiero",
+        "title": "Verdi - Va Pensiero",
         "source": "youtube",
         "ltr": true,
         "videoId": "ZdyiHHuRd14",
@@ -230,6 +273,13 @@
         "ltr": true,
         "videoId": "toTMt0zCz30",
         "start": 0,
+        "end": -1
+      },
+      {
+        "title": "Donizetti -  D’immenso giubilo",
+        "source": "url",
+        "ltr": true,
+        "url": "media/חג הלל 2026/dimmenso-giubilo T2.mp4",
         "end": -1
       },
       {
