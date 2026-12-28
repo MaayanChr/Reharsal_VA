@@ -1382,23 +1382,25 @@ body.mixer-active .player-toolbar {
 
 
 
-/* Optional expandable parents: independent buttons retain their old layout. */
+/* Expandable parent and children: physical right alignment in both RTL and LTR lists. */
 .segment-folder {
   grid-column: 1 / -1;
   min-width: 0;
   margin-bottom: 8px;
+  direction: rtl;
 }
 .segment-folder .segment-folder-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: #e3ebf6;
-  border-color: #a7b9d1;
+  background: var(--folder-bg, #e3ebf6);
+  border-color: var(--folder-border, #a7b9d1);
   font-weight: 600;
+  direction: rtl !important;
 }
 .segment-folder .segment-folder-button:hover {
-  background: #d7e5f6;
+  filter: brightness(.97);
 }
 .segment-folder .segment-folder-button.folder-current {
   border-color: #2563eb;
@@ -1408,33 +1410,59 @@ body.mixer-active .player-toolbar {
   min-width: 0;
   overflow-wrap: anywhere;
   flex: 1;
-  text-align: start;
+  text-align: right;
 }
 .segment-folder-arrow {
   flex-shrink: 0;
   font-size: 1.15em;
 }
 .segment-folder-children {
-  padding-inline-start: 12px;
-  border-inline-start: 2px solid #c3d1e3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  direction: ltr;
   margin-top: 5px;
+  gap: 4px;
   min-width: 0;
 }
 .segment-folder-children[hidden] {
   display: none !important;
 }
+#segmentButtons .segment-folder-children .segment-button {
+  /* Override the original numeral colors only within folders. */
+  width: 84%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  background: var(--folder-bg, #e3ebf6);
+  border-color: var(--folder-border, #a7b9d1);
+}
+#segmentButtons .segment-folder-children .segment-button:hover {
+  filter: brightness(.97);
+}
+#segmentButtons .segment-folder-children .segment-button.active {
+  border-color: #2563eb;
+  box-shadow: inset 0 0 0 1px #2563eb;
+  font-weight: bold;
+}
 @media (max-width: 800px), (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
   .segment-folder {
     margin-bottom: 0;
   }
-  .segment-folder-children {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    padding-inline-start: 8px;
+  #segmentButtons .segment-folder-children .segment-button {
+    width: 86%;
+    font-size: 11px;
+    padding: 5px 7px;
   }
-  .segment-folder-children .segment-button {
-    min-width: 0;
-    overflow-wrap: anywhere;
+}
+
+@media (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
+  #segmentButtons .segment-folder-children .segment-button {
+    font-size: 10px;
+    padding: 4px 6px;
   }
 }

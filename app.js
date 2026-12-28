@@ -389,6 +389,7 @@ function renderSegmentButtons() {
   }
 
   const expanded = currentExpandedGroups();
+  let colorIndex = 0;
   for (const block of blocks) {
     if (block.id === null) {
       container.appendChild(makeSegmentButton(block.items[0]));
@@ -396,6 +397,11 @@ function renderSegmentButtons() {
     }
     const wrapper = document.createElement('div');
     wrapper.className = 'segment-folder';
+    // A distinct soft color for each parent, inherited by all of its children.
+    // Golden-angle hue progression stays deterministic and avoids a short repeated palette.
+    const hue = Math.round((212 + colorIndex++ * 137.508) % 360);
+    wrapper.style.setProperty('--folder-bg', `hsl(${hue} 65% 88%)`);
+    wrapper.style.setProperty('--folder-border', `hsl(${hue} 30% 67%)`);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'segment-button segment-folder-button';
