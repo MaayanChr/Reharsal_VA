@@ -1466,3 +1466,44 @@ body.mixer-active .player-toolbar {
     padding: 4px 6px;
   }
 }
+
+/* Interactive HTML content owns its transport; do not show the video controls. */
+body.html-page-active .playback-speed-control,
+body.html-page-active #jumpToTimeContainer,
+body.html-page-active #skipButtons,
+body.html-page-active .playback-options { display:none !important; }
+body.html-page-active .player-toolbar {
+  display:flex !important; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:8px;
+}
+.video-wrapper.html-page-wrapper {
+  position:relative; aspect-ratio:auto; background:#fff;
+  height:clamp(500px, 77dvh, 900px); min-height:0; box-sizing:border-box;
+  overflow:hidden;
+}
+.video-wrapper.html-page-wrapper iframe {
+  position:absolute; inset:0; display:block; width:100%; height:100%; border:0;
+  max-width:none; max-height:none; transform:none;
+}
+#htmlPageOpen {
+  color:#215782; border:1px solid #b8cbd8; border-radius:5px;
+  padding:6px 10px; font-size:14px; text-decoration:none; white-space:nowrap;
+}
+@media (max-width:800px) and (orientation:portrait) {
+  body.html-page-active.mobile-player-mode .container {
+    height:100dvh !important; max-height:100dvh !important; overflow-y:auto !important;
+  }
+  body.html-page-active.mobile-player-mode .video-panel {
+    flex:0 0 auto !important; height:auto !important; max-height:none !important; overflow:visible !important;
+  }
+  body.html-page-active.mobile-player-mode .buttons-panel { display:none !important; }
+  body.html-page-active.mobile-player-mode #backToMenuBtn { display:block !important; }
+  body.html-page-active .video-wrapper.html-page-wrapper {
+    height:max(540px, calc(100dvh - 105px)); flex:none !important;
+  }
+}
+@media (max-width:950px) and (max-height:520px) and (orientation:landscape) {
+  body.html-page-active .video-wrapper.html-page-wrapper {
+    flex:1 1 auto; height:auto; min-height:0;
+  }
+}

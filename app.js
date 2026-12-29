@@ -5,7 +5,7 @@ let currentGroup = null;
 // Expansion is UI state only: independent per voice, reset when loading a work.
 const expandedButtonGroups = new Map();
 let youtubeReady = false;
-let currentMode = null; // youtube / html / mixer / null
+let currentMode = null; // youtube / html (audio/video) / mixer / page / null
 let mixerResizeObserver = null;
 let mixerResizeHandler = null;
 const MIXER_SCALE = 0.8;
@@ -541,6 +541,11 @@ function loadSegment(segment, autoplay) {
     return;
   }
 
+  if (source === 'html') {
+    loadPageSegment(segment);
+    return;
+  }
+
   if (source === 'youtube') {
     loadYouTubeSegment(segment, autoplay);
     return;
@@ -570,6 +575,80 @@ function loadSegment(segment, autoplay) {
 
   currentTitle.innerHTML =
     `<span class="error">סוג מקור לא נתמך: ${source}</span>`;
+}
+
+// Interactive HTML exercises own their transport and audio. Do not apply the
+// outer video's autoplay, seek, repeat or speed settings to them.
+function resolvePageUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const raw = value.trim();
+  const absolute = /^https?:\/\//i.test(raw);
+  if (!absolute && (!raw.startsWith('media/') || raw.includes('\\') ||
+      raw.split('/').includes('..') || /[?#%:]/.test(raw) || !/\.html?$/i.test(raw))) return null;
+  try {
+    const url = new URL(raw, window.location.href);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+    return url;
+  } catch (_) { return null; }
+}
+
+function loadPageSegment(segment) {
+  const url = resolvePageUrl(segment.url);
+  if (!url) {
+    clearPlayer();
+    document.getElementById('currentTitle').textContent = 'כתובת דף HTML אינה תקינה';
+    return;
+  }
+  stopCurrentVideo();
+  const wrapper = document.getElementById('videoWrapper');
+  wrapper.classList.remove('audio-wrapper');
+  wrapper.classList.add('html-page-wrapper');
+  wrapper.replaceChildren();
+  player = null;
+  activeYoutubeVideoId = null;
+
+  const frame = document.createElement('iframe');
+  frame.id = 'htmlPageFrame';
+  frame.title = segment.title || 'תרגול הגייה';
+  frame.allow = 'autoplay; fullscreen';
+  frame.allowFullscreen = true;
+  frame.src = url.href;
+  wrapper.appendChild(frame);
+
+  // Alternative for small screens or external servers that prohibit framing.
+  const open = document.createElement('a');
+  open.id = 'htmlPageOpen';
+  open.textContent = 'פתיחה בחלון נפרד';
+  open.href = url.href;
+  open.target = '_blank';
+  open.rel = 'noopener noreferrer';
+  open.addEventListener('click', () => {
+    // Stop the embedded instance to prevent simultaneous audio. The ordinary
+    // anchor navigation is allowed to complete first.
+    setTimeout(() => {
+      if (document.getElementById('htmlPageFrame') === frame) {
+        clearPlayer();
+        currentSegment = null;
+        renderSegmentButtons();
+        document.getElementById('currentTitle').textContent = 'ניתן לבחור קטע נוסף';
+      }
+    }, 0);
+  });
+  const toolbar = document.querySelector('.player-toolbar');
+  if (toolbar) toolbar.appendChild(open);
+  currentMode = 'page';
+  document.body.classList.add('html-page-active');
+  showMobilePlayer();
+}
+
+function removePageView() {
+  const frame = document.getElementById('htmlPageFrame');
+  if (frame) frame.remove();
+  const open = document.getElementById('htmlPageOpen');
+  if (open) open.remove();
+  const wrapper = document.getElementById('videoWrapper');
+  if (wrapper) wrapper.classList.remove('html-page-wrapper');
+  document.body.classList.remove('html-page-active');
 }
 
 // Mixer pages provide their own transport and individual voice controls.
@@ -669,6 +748,7 @@ function getSegmentMediaType(segment) {
 
 function loadYouTubeSegment(segment, autoplay) {
   if (!window.YT || typeof YT.Player !== 'function') {
+    if (currentMode === 'page') clearPlayer();
     document.getElementById('currentTitle').innerHTML =
       '<span class="error">נגן YouTube עדיין נטען, נסה שוב בעוד רגע</span>';
     return;
@@ -803,6 +883,7 @@ function ensureYouTubeContainer() {
 
   if (currentMode !== 'youtube') {
     if (currentMode === 'mixer') removeMixerView();
+    if (currentMode === 'page') removePageView();
     wrapper.classList.remove('audio-wrapper');
     wrapper.innerHTML = '<div id="player"></div>';
     player = null;
@@ -824,6 +905,7 @@ function clearPlayer() {
 
 function stopCurrentVideo() {
   if (currentMode === 'mixer') removeMixerView();
+  if (currentMode === 'page') removePageView();
 
   if (currentMode === 'youtube' && player && typeof player.stopVideo === 'function') {
     player.stopVideo();
@@ -851,7 +933,7 @@ function showMobileMenu() {
     return;
   }
 
-  if (currentMode === 'mixer') {
+  if (currentMode === 'mixer' || currentMode === 'page') {
     clearPlayer();
     currentSegment = null;
     renderSegmentButtons();
@@ -1089,7 +1171,7 @@ function getConfiguredSegmentEnd() {
 }
 
 function checkSegmentEnd() {
-  if (!currentSegment || segmentEndHandled || advancingAfterEnded) return;
+  if (!currentSegment || segmentEndHandled || advancingAfterEnded || currentMode === 'page') return;
   const end = getConfiguredSegmentEnd();
   if (end === null || currentMode === null) return;
   const current = getCurrentVideoTime();
@@ -1108,6 +1190,7 @@ function checkSegmentEnd() {
 }
 
 function handleSegmentEnded() {
+  if (currentMode === 'page' || currentMode === 'mixer') return;
   if (advancingAfterEnded) {
     return;
   }
@@ -1151,7 +1234,7 @@ function playNextSegmentInGroup(loopToFirst) {
 }
 
 function onYouTubePlayerStateChange(event) {
-  if (window.YT && event.data === YT.PlayerState.ENDED) {
+  if (currentMode === 'youtube' && window.YT && event.data === YT.PlayerState.ENDED) {
     handleSegmentEnded();
   }
 }
