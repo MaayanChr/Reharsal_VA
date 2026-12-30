@@ -1,6 +1,6 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "Base1",
+  "defaultGroup": "sonprano1",
   "segments": {
     "sonprano1": [
       {
@@ -100,6 +100,20 @@
         "url": "media/חג הלל 2026/Donizetti_Soprano_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "c2667fbc900143beb4803b8d54fd4375"
+      },
+      {
+        "title": "הגייה",
+        "source": "html",
+        "url": "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano.html",
+        "ltr": false,
+        "htmlAssets": [
+          "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
+        ]
       }
     ],
     "soprano2": [
@@ -210,6 +224,20 @@
         "url": "media/חג הלל 2026/Donizetti_Alto_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "3ed1907a435042738a690e85491caa8a"
+      },
+      {
+        "title": "הגייה",
+        "source": "html",
+        "url": "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto.html",
+        "ltr": false,
+        "htmlAssets": [
+          "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
+        ]
       }
     ],
     "Tenor1": [
@@ -300,6 +328,20 @@
         "url": "media/חג הלל 2026/Donizetti_Tenor1_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "3ea90081cae044ebaaab271387f0a133"
+      },
+      {
+        "title": "הגייה",
+        "source": "html",
+        "url": "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor.html",
+        "ltr": false,
+        "htmlAssets": [
+          "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
+        ]
       }
     ],
     "tenor2": [
@@ -343,6 +385,20 @@
         "url": "media/חג הלל 2026/Donizetti_Tenor2_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "cd0d273cc8944f83ab13958e4492db9c"
+      },
+      {
+        "title": "הגייה",
+        "source": "html",
+        "url": "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2.html",
+        "ltr": false,
+        "htmlAssets": [
+          "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
+        ]
       }
     ],
     "bass": [],
@@ -496,6 +552,20 @@
         "url": "media/חג הלל 2026/Donizetti_Bass_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
+      },
+      {
+        "title": "הגייה",
+        "source": "html",
+        "url": "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass.html",
+        "ltr": false,
+        "htmlAssets": [
+          "media/חג הלל 2026/Donizetti_Diction_HE/01_Soprano_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/02_Alto_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/03_Tenor_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
+          "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
+        ]
       }
     ]
   },
