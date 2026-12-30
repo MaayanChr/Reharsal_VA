@@ -1,6 +1,6 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "sonprano1",
+  "defaultGroup": "Base1",
   "segments": {
     "sonprano1": [
       {
@@ -113,7 +113,8 @@
           "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
-        ]
+        ],
+        "buttonGroup": "c2667fbc900143beb4803b8d54fd4375"
       }
     ],
     "soprano2": [
@@ -237,7 +238,8 @@
           "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
-        ]
+        ],
+        "buttonGroup": "3ed1907a435042738a690e85491caa8a"
       }
     ],
     "Tenor1": [
@@ -341,7 +343,8 @@
           "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
-        ]
+        ],
+        "buttonGroup": "3ea90081cae044ebaaab271387f0a133"
       }
     ],
     "tenor2": [
@@ -398,7 +401,8 @@
           "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
-        ]
+        ],
+        "buttonGroup": "cd0d273cc8944f83ab13958e4492db9c"
       }
     ],
     "bass": [],
@@ -537,7 +541,7 @@
         "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       },
       {
-        "title": "כניסת מקהלהo",
+        "title": "כניסת מקהלה",
         "source": "url",
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
@@ -565,7 +569,8 @@
           "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/05_Bass_Voice.mp3",
           "media/חג הלל 2026/Donizetti_Diction_HE/Metronome.mp3"
-        ]
+        ],
+        "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       }
     ]
   },
