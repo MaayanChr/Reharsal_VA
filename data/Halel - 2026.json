@@ -1,6 +1,6 @@
 {
   "libraryTitle": "חג הלל 2026",
-  "defaultGroup": "Base1",
+  "defaultGroup": "tenor2",
   "segments": {
     "sonprano1": [
       {
@@ -382,14 +382,6 @@
         "buttonGroup": "cd0d273cc8944f83ab13958e4492db9c"
       },
       {
-        "title": "הגיה איטלקית",
-        "source": "url",
-        "ltr": true,
-        "url": "media/חג הלל 2026/Donizetti_Tenor2_Rhythmic_Diction_Hyphens.mp4",
-        "end": -1,
-        "buttonGroup": "cd0d273cc8944f83ab13958e4492db9c"
-      },
-      {
         "title": "הגייה",
         "source": "html",
         "url": "media/חג הלל 2026/Donizetti_Diction_HE/04_Tenor_2.html",
@@ -546,14 +538,6 @@
         "ltr": true,
         "url": "media/חג הלל 2026/dimmenso-giubilo B.mp4",
         "start": 34,
-        "end": -1,
-        "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
-      },
-      {
-        "title": "הגייה איטקית",
-        "source": "url",
-        "ltr": true,
-        "url": "media/חג הלל 2026/Donizetti_Bass_Rhythmic_Diction_Hyphens.mp4",
         "end": -1,
         "buttonGroup": "541c42a8ed034cb7802b682b7a8db62e"
       },
